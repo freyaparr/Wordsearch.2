@@ -25,6 +25,19 @@ namespace Wordsearch
             Application.Run();
         }
 
+        public static bool IsFormShowing(Type formType)
+        {
+            // Check if a form of the specified type is already showing
+            foreach (Form form in Application.OpenForms)
+            {
+                if (form.GetType() == formType)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         public static string GenerateShortUuid()
         {
             // Define the length of the generated hex string

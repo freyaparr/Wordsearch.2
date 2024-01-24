@@ -15,6 +15,7 @@ namespace Wordsearch
         public CreateWordsearch()
         {
             InitializeComponent();
+            wordsTB.Leave += wordsTB_Leave;
         }
 
         private void homeBtn_Click(object sender, EventArgs e)
@@ -22,6 +23,19 @@ namespace Wordsearch
             Home home = new Home();
             home.Show();
             this.Close();
+        }
+
+        private void wordsTB_Leave(object sender, EventArgs e)
+        {
+            countWordsAndUpdate();
+        }
+
+        private void countWordsAndUpdate()
+        {
+            string[] lines = wordsTB.Lines;
+            List<string> nonEmptyLines = lines.Where(line => !string.IsNullOrWhiteSpace(line)).ToList();
+            wordsTB.Lines = nonEmptyLines.ToArray();
+            wordLbl.Text = $"Word List ({wordsTB.Lines.Length})*";
         }
 
         private void createBtn_Click(object sender, EventArgs e)
@@ -62,19 +76,54 @@ namespace Wordsearch
             }
         }
 
+        private AIWordList GetFormByName(string formName)
+        {
+            // Search for a form by name in the OpenForms collection
+            foreach (Form form in Application.OpenForms)
+            {
+                if (form.Name == formName && form is AIWordList)
+                {
+                    return (AIWordList)form;
+                }
+            }
+            return null;
+        }
+
         private void genListBtn_Click(object sender, EventArgs e)
         {
-            AIWordList aiWordList = new AIWordList();
-            aiWordList.Show();
+            if (Program.IsFormShowing(typeof(AIWordList)))
+            {
+                AIWordList existingForm = GetFormByName("AIWordList");
+                if (existingForm != null)
+                {
+                    existingForm.BringToFront();
+                }
+            }
+            else {
+                AIWordList aiWordList = new AIWordList();
+                aiWordList.Show();
+            }
         }
 
         public void ReplaceWords(string words)
         {
             wordsTB.Text = words;
+            countWordsAndUpdate();
         }
         public void AppendWords(string words)
         {
             wordsTB.Text = wordsTB.Text + "\n" + words;
+            countWordsAndUpdate();
+        }
+
+        private void wordsTB_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

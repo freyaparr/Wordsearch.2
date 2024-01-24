@@ -43,12 +43,12 @@
             // genListLbl
             // 
             this.genListLbl.AutoSize = true;
-            this.genListLbl.Font = new System.Drawing.Font("Microsoft YaHei", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.genListLbl.Font = new System.Drawing.Font("Microsoft YaHei", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.genListLbl.Location = new System.Drawing.Point(12, 36);
             this.genListLbl.Name = "genListLbl";
-            this.genListLbl.Size = new System.Drawing.Size(343, 50);
+            this.genListLbl.Size = new System.Drawing.Size(348, 36);
             this.genListLbl.TabIndex = 2;
-            this.genListLbl.Text = "AI Generated List";
+            this.genListLbl.Text = "Get AI Generated Words";
             this.genListLbl.Click += new System.EventHandler(this.createNWLbl_Click);
             // 
             // subjectLbl

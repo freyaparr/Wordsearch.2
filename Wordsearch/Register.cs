@@ -43,7 +43,7 @@ namespace Wordsearch
             bool isFormValid = true;
 
             // Check that all form field are populated
-            if (fNameTB.Text.Length == 0 || lNameTB.Text.Length == 0 || emailTB.Text.Length == 0 || passwordTB.Text.Length == 0 || confirmPassTB.Text.Length ==0)
+            if (fNameTB.Text.Trim().Length == 0 || lNameTB.Text.Trim().Length == 0 || emailTB.Text.Trim().Length == 0 || passwordTB.Text.Trim().Length == 0 || confirmPassTB.Text.Length ==0)
             {
                 isFormValid = false;
                 //Display error message
@@ -59,7 +59,7 @@ namespace Wordsearch
             }
             
             // Check that email address does not already exist in DB
-            if(Program.EmailExists(emailTB.Text)==true)
+            if(Program.EmailExists(emailTB.Text) == true)
             {
                 isFormValid = false;
                 //Error message
@@ -67,7 +67,7 @@ namespace Wordsearch
             }
             
             //Password security
-            if(passwordTB.Text.Length < 8)
+            if(passwordTB.Text.Trim().Length < 8)
             {
                 isFormValid = false;
                 //Error message

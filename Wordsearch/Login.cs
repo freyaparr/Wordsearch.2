@@ -52,7 +52,7 @@ namespace Wordsearch
             bool isValidEmail = true;
 
             // Check that all form field are populated
-            if (email.Length == 0 || passwordEntered.Length == 0)
+            if (email.Trim().Length == 0 || passwordEntered.Trim().Length == 0)
             {
                 isFormValid = false;
                 //Display error message
